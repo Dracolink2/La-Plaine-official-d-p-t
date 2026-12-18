@@ -1,7 +1,5 @@
-"""La Plaine Launcher - interface Tkinter (bibliothèque incluse avec Python)."""
 import sys
 
-# Runner du jeu : ne charge pas l'interface graphique.
 if "--run-game" in sys.argv:
     import launcher_core as _core
     sys.exit(_core.run_game(sys.argv[sys.argv.index("--run-game") + 1:]))
@@ -53,7 +51,6 @@ def is_playable(info):
 
 
 def version_group(version):
-    """Classe les versions de test automatiquement selon leur nom."""
     value = str(version).strip()
     if re.fullmatch(r"test\d+", value, re.IGNORECASE):
         return "named_tests"
@@ -72,7 +69,6 @@ def open_folder(path):
 
 
 class MainWindow(tk.Tk):
-    """Interface légère. Les tâches réseau et fichiers tournent en arrière-plan."""
 
     def __init__(self):
         super().__init__()

@@ -1,16 +1,3 @@
-"""La Plaine Launcher - cœur (aucune dépendance Qt).
-
-Le jeu est exécuté dans l'interpréteur Python embarqué du launcher,
-dans un thread séparé, sans sous-processus.
-
-Structure à côté du launcher :
-    versions/   ZIP locaux
-    cache/      versions extraites
-    saves/      worlds.db (partagé), backups/, exports/
-    logs/
-    texture_packs/ mods/ shaders/   (partagés entre versions)
-    settings.json
-"""
 import json
 import contextlib
 import logging
@@ -35,10 +22,6 @@ from urllib.parse import unquote, urlparse
 
 log = logging.getLogger("plaine")
 
-# --------------------------------------------------------------------------- #
-# Chemins
-# --------------------------------------------------------------------------- #
-
 def _app_dir() -> Path:
     if getattr(sys, "frozen", False):
         return Path(sys.executable).resolve().parent
@@ -60,7 +43,7 @@ MARKER = ".launcher_ok.json"
 USER_AGENT = "LaPlaineLauncher/1.0"
 
 DEFAULT_SETTINGS = {
-    "versions_url": "https://github.com/Dracolink2/La_Plaine/raw/refs/heads/versions/versions.txt",
+    "versions_url": "https://github.com/Dracolink2/La-Plaine-official-d-p-t/raw/refs/heads/main/versions/versions.txt",
     "auto_fetch": True,
     "open_browser": True,
     "keep_backups": 20,
@@ -100,10 +83,6 @@ def setup_logging() -> None:
     log.addHandler(h)
 
 
-# --------------------------------------------------------------------------- #
-# Réglages
-# --------------------------------------------------------------------------- #
-
 def load_settings() -> dict:
     data = dict(DEFAULT_SETTINGS)
     try:
@@ -123,15 +102,10 @@ def save_settings(settings: dict) -> None:
     os.replace(tmp, SETTINGS_FILE)
 
 
-# --------------------------------------------------------------------------- #
-# Versions
-# --------------------------------------------------------------------------- #
-
 _VERSION_RE = re.compile(r"(\d+(?:\.\d+)+(?:[-+][A-Za-z0-9._-]+)?)")
 
 
 def extract_version(text: str) -> Optional[str]:
-    """Conserve le nom complet de version, suffixes compris (beta, rc, dev...)."""
     value = Path(str(text).replace("\\", "/")).name
     value = re.sub(r"(?i)\.zip$", "", value)
     value = re.sub(r"(?i)^(?:la[_ -]?plaine)[_ -]*", "", value)
@@ -267,7 +241,6 @@ REMOTE_CACHE_FILE = BASE / "versions_cache.json"
 
 
 def load_remote_cache() -> list:
-    """Dernière liste en ligne connue (affichage immédiat au démarrage)."""
     try:
         data = json.loads(REMOTE_CACHE_FILE.read_text(encoding="utf-8"))
         return [(str(v), str(u)) for v, u in data] if isinstance(data, list) else []
@@ -316,10 +289,6 @@ def build_catalog(remote_entries: list) -> list:
         info.cached = cached_game_dir(info.key, info.zip_path if info.zip_ok else None) is not None
     return sorted(catalog.values(), key=lambda i: version_sort_key(i.version), reverse=True)
 
-
-# --------------------------------------------------------------------------- #
-# Téléchargement / extraction
-# --------------------------------------------------------------------------- #
 
 def download_file(url: str, dest: Path, progress: Progress = _noop_progress,
                   cancel: Optional[threading.Event] = None, label: str = "Téléchargement") -> None:
@@ -426,7 +395,6 @@ def prepare_version(info: VersionInfo, progress: Progress = _noop_progress,
 
 def download_local(info: VersionInfo, progress: Progress = _noop_progress,
                    cancel: Optional[threading.Event] = None) -> Path:
-    """Télécharge (ou retélécharge) le ZIP dans versions/. L'ancien ZIP n'est remplacé qu'en cas de succès."""
     if not info.url:
         raise RuntimeError("Aucune URL pour cette version")
     VERSIONS_DIR.mkdir(parents=True, exist_ok=True)
@@ -500,10 +468,6 @@ def clear_cache() -> None:
         raise RuntimeError("Une partie du cache n'a pas pu être supprimée (jeu en cours ?)")
 
 
-# --------------------------------------------------------------------------- #
-# Mondes
-# --------------------------------------------------------------------------- #
-
 WORLD_TABLES = ("block_changes", "player_state", "world_state", "generated_chunks")
 
 
@@ -542,7 +506,6 @@ def list_backups() -> list:
 
 
 def restore_backup(path: Path, keep: int = 20) -> None:
-    """Remplace worlds.db par une sauvegarde (l'état actuel est sauvegardé avant)."""
     if not path.is_file():
         raise RuntimeError("Sauvegarde introuvable")
     backup_db(keep)
