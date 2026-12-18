@@ -1,0 +1,9 @@
+{
+  "id": "Better_Plains",
+  "name": "Better Plains 0.2.6.0 version",
+  "version": "1.0.0",
+  "description": "Rend La Plaine meilleur en ajoutant des animations, modifiant le menu, ajoutant des particules, et bien d'autres.",
+  "author": "DracoLink",
+  "entry": "main.js",
+  "menu_settings": true
+}

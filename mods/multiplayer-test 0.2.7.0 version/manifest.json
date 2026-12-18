@@ -1,0 +1,13 @@
+{
+  "id": "multiplayer-test",
+  "name": "Multiplayer Test 0.2.7.0 version",
+  "description": "Multijoueur P2P en étoile : jusqu’à 30 joueurs, synchronisation du monde, des joueurs, du temps, des mobs et chat.",
+  "version": "0.4.0",
+  "api_version": "3",
+  "entry": "main.js",
+  "author": "La Plaine Community",
+  "category": "Multijoueur",
+  "compatibility": "0.2.7.0",
+  "menu_settings": true,
+  "dependencies": []
+}

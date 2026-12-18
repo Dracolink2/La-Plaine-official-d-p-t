@@ -1,0 +1,13 @@
+{
+  "id": "first-hand",
+  "name": "First Hand 0.2.7.0 version",
+  "description": "Remplace le bras de première personne par une main texturée et affiche les blocs ou objets tenus.",
+  "version": "0.4.0",
+  "api_version": "3",
+  "entry": "main.js",
+  "author": "La Plaine Community",
+  "category": "Visuel",
+  "compatibility": "0.2.7.0",
+  "menu_settings": false,
+  "dependencies": []
+}

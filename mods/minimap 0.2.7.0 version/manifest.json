@@ -1,0 +1,13 @@
+{
+  "id": "minimap",
+  "name": "Minimap 0.2.7.0 version",
+  "description": "Affiche une petite carte du terrain et les joueurs proches en multijoueur.",
+  "version": "1.0.0",
+  "api_version": "3",
+  "entry": "main.js",
+  "author": "La Plaine Community",
+  "category": "Interface",
+  "compatibility": "0.2.7.0",
+  "menu_settings": false,
+  "dependencies": []
+}

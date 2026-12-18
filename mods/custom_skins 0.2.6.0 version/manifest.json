@@ -1,0 +1,13 @@
+{
+  "id": "custom_skins",
+  "name": "Custom Skins 0.2.6.0 version",
+  "description": "Personnalisation des skins avec pont de compatibilité pour Multiplayer Test.",
+  "version": "1.2.0",
+  "api_version": "3",
+  "entry": "main.js",
+  "author": "La Plaine Community",
+  "category": "Personnalisation",
+  "compatibility": "0.2.7.0",
+  "menu_settings": true,
+  "dependencies": []
+}

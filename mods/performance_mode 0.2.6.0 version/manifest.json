@@ -1,0 +1,13 @@
+{
+  "id": "performance_mode",
+  "name": "Performance Mode 0.2.6.0 version",
+  "description": "Un seul curseur pour choisir le niveau de qualité graphique et de performances.",
+  "version": "1.0.0",
+  "api_version": "3",
+  "entry": "main.js",
+  "author": "La Plaine Community",
+  "category": "Optimisation",
+  "compatibility": "0.2.7.0",
+  "menu_settings": true,
+  "dependencies": []
+}
