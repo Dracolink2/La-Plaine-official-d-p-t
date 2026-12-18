@@ -1,0 +1,97 @@
+idée pour la génération :
+faire une génération en dégradé avec plusieurs critères :
+	humidité
+	température
+	altitude
+	végétation
+carte pour les biomes ( leurs critères) : 
+plaine : 
+	H= 35
+	T= 15
+	A= 3 à 25
+	V= 25
+desert :
+	H= 5
+	T= 34
+	A= 2 à 25
+	V= 8
+forêt normale :
+	H= 65
+	T= 13
+	A= 3 à 25
+	V= 75
+forêt champi :
+	H= 80
+	T= 15
+	A= 1 à 30
+	V= 60
+forêt d'automne :
+	H= 70
+	T= 12
+	A= 3 à 25
+	V= 75
+forêt sapin :
+	H= 60
+	T= -4
+	A= 3 à 25
+	V= 70
+montagne basique :
+	H= 35
+	T= 2
+	A= 60 à 190
+	V= 5
+Biome de Nyamée :
+	H= 40
+	T= 15
+	A= 3 à 25
+	V= 25
+terre de cendre :
+	H= 20
+	T= 28
+	A= 3 à 25
+	V= 30
+savane :
+	H= 30
+	T= 26
+	A= 3 à 25
+	V= 40
+océan basique :
+	H= 100
+	T= 12
+	A= 0 à -40
+	V= 25
+plaine de neige :
+	H= 40
+	T= -8
+	A= 3 à 25
+	V= 12
+marécage :
+	H= 80
+	T= 13
+	A= 3 à 25
+	V= 30
+Toundra :
+	H= 20
+	T= -8
+	A= 3 à 25
+	V= 10
+pics rocheux :
+	H= 5
+	T= 4
+	A= 190 à 250
+	V= 0
+hautes montagnes :
+	H= 10
+	T= 5
+	A= 190 à 210
+	V= 
+Jungles :
+	H= 80
+	T= 35
+	A= 3 à 25
+	V= 85
+Canyon :
+	H= 5
+	T= 30
+	A= 3 à 25
+	V= 0

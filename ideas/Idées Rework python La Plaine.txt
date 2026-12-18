@@ -1,0 +1,43 @@
+Idées Rework python La Plaine :
+idée de base : La Plaine est un Minecraft like fait en HTML/JS/CSS et un peu de python, mais maintenant, une Rework complète vas être faite, en 100% python, même pas de JSON ou de .txt.
+
+idée modularité blocs :
+Pour que j'ajoute des blocs facilement, on vas partir sur une architecture type : un dossier pour tout les fichiers des blocs + un sous-dossier pour y mettre des fichiers custom, dans les fichiers blocs ( que l'on vas nommer "type 1") on vas retrouver seulement des variables ( comme nom=, ID=, texture-sides=, texture-all=, texture-top=, texture-bottom=, et pleins d'autres), avec seulement un fichier par bloc, cela vas permettre de facilement ajouter, modifier, et corriger les blocs, dans les fichiers "d'ajouts" (ceux dans le sous-dossier du dossier des blocs), il vas y avoir uniquement une création de variable par fichier, cela permet en gros de créer des variables pour TOUT les blocs, le fichier vas donc définir comment utiliser la variable ( donc si faut mettre le système de 1=oui, 0=non, ou alors un système de choix de numéro pour changer une valeur comme le temps de cassage de bloc).
+Mais aussi, certains blocs auront des UI persos, elles seront rangés dans un dossier pour ( en format .py un seul fichier bien sûr), ces blocs là ne provoquerons pas l'apparition du menu pause. 
+
+idée pour les items:
+globalement la même chose que les blocs, mais juste dans un autre dossier et sans accès aux fichiers d'ajouts des blocs ( donc ils auront leurs propre fichiers d'ajouts)
+
+idée pour les dimensions:
+pour ajouter une dimension, il faut simplement créer un sous-dossier avec cette structure :
+	exemple-dimension/
+		biomes/
+		access.py
+		infos.py
+access.py permet de savoir comment accéder au biome ( donc portail etc, il permet par exemple de déterminer la forme d'un portail et les blocs qui doivent être utilisés dedans, et comment l'allumé, tout cela en python pour avoir un contrôle total sur la façon de faire) 
+infos.py permet juste d'ajouter des infos comme le nom de la dimension, ou encore il permet d'ajouter des trucs persos comme des particules présentes partout ou des systèmes perso (comme un vidage de l'inventaire par exemple, qui seras dans l'une des dimension )
+
+idée pour les biomes :
+un sous-dossier par biome rangé dans le dossier fait pour cela ( dans les dossiers de dimensions), dans ce dossier y'auras :
+{nom du biome}.py qui permet simplement de définir le biome ( où sont les blocs, les infos, quels mobs y sont, etc etc etc )
+mobs/ ( où on met un fichier .py par mobs complet, il peut y'avoir des fichiers dedans qui ne sont pas utilisés, mais si on veut mettre un mob dans plusieurs biomes, faut mettre sont fichier complet dans le dossier du biome)
+customs/ ( un sous-dossier qui permet de créer des blocs, crafts, items, et autres éléments modulaire du jeu, utile si un créateur de contenus veut facilement ajouter son biome et pleins de contenus au jeu)
+
+idée pour les crafts :
+alors, là c'est relou MAIS, c'est facile : un fichier par craft, et c'est dans ce format uniquement :
+craft-type= 3x3 ( pour une zone de craft qui supporte le 3x3 uniquement, on peut ajouter craft-type2, et jusqu'à 15 autres numéros custom, voir plus, le max que possible)
+1= 112
+2=78
+3=45
+4=54
+5=545
+6=4485
+7=8455
+8=4
+9=444
+Chaque nombre permet de désigner une case, le 1 est pour la case tout en haut à gauche, les nombre vont donc de gauche à droite, et quand la ligne est finis, ça reviens à gauche.
+les nombres après les numéros de cases sont les ID des items, j'en ais mis au hasard pour l'exemple.
+Bien sûr, si un craft supporte plusieurs tables, il faudrat mettre 1.1, 2.1, et autres pour désigner le premier type mis + le numéro de case.
+
+Maintenant : structure totale du jeu de base ( dossiers + fichiers ) :
+
