@@ -40,7 +40,7 @@ WORLDS_DB = SAVES_DIR / "worlds.db"
 SHARED_DIRS = ("texture_packs", "mods", "shaders")
 
 MARKER = ".launcher_ok.json"
-USER_AGENT = "LaPlaineLauncher/1.0"
+USER_AGENT = "LaPlaineLauncher/1.3"
 
 DEFAULT_SETTINGS = {
     "versions_url": "https://github.com/Dracolink2/La-Plaine-official-d-p-t/raw/refs/heads/main/versions/versions.txt",
@@ -97,9 +97,17 @@ def load_settings() -> dict:
 
 
 def save_settings(settings: dict) -> None:
+    """Écriture atomique : une interruption ne laisse pas un JSON tronqué."""
+    SETTINGS_FILE.parent.mkdir(parents=True, exist_ok=True)
     tmp = SETTINGS_FILE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(settings, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, SETTINGS_FILE)
+    try:
+        tmp.write_text(json.dumps(settings, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, SETTINGS_FILE)
+    finally:
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 _VERSION_RE = re.compile(r"(\d+(?:\.\d+)+(?:[-+][A-Za-z0-9._-]+)?)")
@@ -220,7 +228,8 @@ def parse_versions_txt(text: str) -> list:
             version, url = (s.strip() for s in line.split("|", 1))
         else:
             version, url = "", line
-        if not re.match(r"^https?://", url, re.I):
+        parsed = urlparse(url)
+        if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
             log.warning("Ligne ignorée dans versions.txt : %r", raw)
             continue
         if "github.com" in url and "/blob/" in url:
@@ -296,6 +305,8 @@ def download_file(url: str, dest: Path, progress: Progress = _noop_progress,
     try:
         with _open(url, 20) as r, open(dest, "wb") as f:
             total = int(r.headers.get("Content-Length") or 0)
+            if total > 2 * 1024 * 1024 * 1024:
+                raise RuntimeError("Téléchargement refusé : fichier supérieur à 2 Go")
             done = 0
             while True:
                 if cancel is not None and cancel.is_set():
@@ -335,16 +346,26 @@ def extract_to_cache(zip_path: Path, key: str, source: str,
             if not check.ok:
                 raise RuntimeError(f"Version invalide : {check.error}")
             members = [i for i in zf.infolist() if not i.filename.startswith("__MACOSX/")]
-            total = sum(i.file_size for i in members) or 1
+            # Garde-fous contre les archives anormalement volumineuses ou les ZIP bomb.
+            if len(members) > 20000:
+                raise RuntimeError("Archive trop complexe (plus de 20 000 fichiers)")
+            total_size = sum(i.file_size for i in members)
+            if total_size > 2 * 1024 * 1024 * 1024:
+                raise RuntimeError("Archive trop volumineuse (limite : 2 Go décompressés)")
+            if any(i.file_size > 512 * 1024 * 1024 for i in members):
+                raise RuntimeError("Un fichier de l'archive dépasse la limite de 512 Mo")
+            total = total_size or 1
             done = 0
             root = tmp.resolve()
             for info in members:
                 if cancel is not None and cancel.is_set():
                     raise Cancelled()
-                target = (tmp / info.filename).resolve()
+                # Normalise les séparateurs Windows et Unix avant contrôle du chemin.
+                member_name = info.filename.replace("\\", "/")
+                target = (tmp / member_name).resolve()
                 if target != root and root not in target.parents:
                     raise RuntimeError(f"Chemin dangereux dans l'archive : {info.filename}")
-                if info.is_dir():
+                if info.is_dir() or member_name.endswith("/"):
                     target.mkdir(parents=True, exist_ok=True)
                     continue
                 target.parent.mkdir(parents=True, exist_ok=True)

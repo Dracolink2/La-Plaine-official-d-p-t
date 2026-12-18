@@ -16,7 +16,7 @@ from tkinter import ttk, filedialog, messagebox
 
 import launcher_core as core
 
-APP_VERSION = "1.2"
+APP_VERSION = "1.3"
 BG = "#10141b"
 PANEL = "#191f29"
 PANEL_DARK = "#0c1016"
@@ -911,9 +911,18 @@ class MainWindow(tk.Tk):
         self.update_home()
 
     def save_settings(self):
+        url = self.in_url.get().strip()
+        if url and not re.match(r"^https?://[^\s]+$", url, re.IGNORECASE):
+            messagebox.showwarning("Paramètres", "L'adresse doit être une URL HTTP ou HTTPS valide.", parent=self)
+            return
+        try:
+            keep = max(1, min(200, int(self.in_keep.get())))
+        except (ValueError, tk.TclError):
+            messagebox.showwarning("Paramètres", "Le nombre de sauvegardes doit être compris entre 1 et 200.", parent=self)
+            return
         new = dict(self.settings)
-        new.update(versions_url=self.in_url.get().strip(), auto_fetch=self.in_auto.get(),
-                   open_browser=self.in_browser.get(), keep_backups=max(1, min(200, self.in_keep.get())))
+        new.update(versions_url=url, auto_fetch=self.in_auto.get(),
+                   open_browser=self.in_browser.get(), keep_backups=keep)
         try:
             core.save_settings(new)
         except OSError as e:
@@ -929,6 +938,7 @@ class MainWindow(tk.Tk):
         self.in_auto.set(d["auto_fetch"])
         self.in_browser.set(d["open_browser"])
         self.in_keep.set(d["keep_backups"])
+        self.say("Valeurs par défaut chargées — clique sur Enregistrer pour les appliquer")
 
     def close(self):
         if self.worker:

@@ -13,7 +13,7 @@ if errorlevel 1 (
 echo.
 echo [2/3] Installation des dependances...
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt pyinstaller
+python -m pip install flask werkzeug jinja2 pyinstaller
 if errorlevel 1 goto :error
 
 set ICON_ARG=
@@ -31,6 +31,7 @@ if errorlevel 1 goto :error
 echo.
 echo Termine : dist\LaPlaine.exe
 echo Fichier unique. versions, saves, cache et logs seront crees a cote.
+echo Version du launcher : 1.3
 echo.
 pause
 exit /b 0
