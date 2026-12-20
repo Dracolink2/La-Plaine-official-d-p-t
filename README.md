@@ -2,9 +2,9 @@
 Bienvenue dans ce nouveau dépôt pour le jeu La Plaine, un Minecraft like fait principalement en JavaScript, HTML, CSS, et même un peu de python, utilisant des libs comme Tone.js, et Three.js ( ainsi que des extensions pour celle-ci).
 La Plaine est un jeu fait par IA, mais uniquement le code (qui est d'ailleurs libre de droits car c'est pas moi qui l'ais fait), je ( DracoLink) fait moi même les textures, et sons.
 Ce jeu inclut de base un système de mods ( qui est très libre et facile en plus de cela), un système de shaders (un peu comme les mods ), mais aussi de quoi avoir des textures packs.
-
 Je ferais en sorte de moi même sortir des mods (certains sont déjà disponible sur GitHub et Itch.io ), des shaders, et des textures packs, ainsi que des updates du jeu régulièrement.
 
+# Le jeu :
 Dans La Plaine, vous trouverez donc un menu : <img width="1363" height="767" alt="747239459-0105e4d1-2ae1-4cf2-8b68-ddc76ca08848" src="https://github.com/user-attachments/assets/14cebbe8-4af5-4cd8-aa1e-52a0718540df" />
 
 image provenant de la 0.2.8.0 du jeu.
@@ -32,3 +32,26 @@ Et le jeu principal :
 Et y'a pleins d'autres trucs dont j'ai tout simplement pas envie de mettre ( flemme de les chercher ).
 
 Et une vache aussi. <img width="119" height="100" alt="747240760-6a8934ec-0a96-41a6-b601-a06999d0b11f" src="https://github.com/user-attachments/assets/19dbd7a7-487b-4723-b6cc-f668d2450e8d" />
+
+# à propos du Launcher :
+Le launcher de La Plaine permet de gérer les versions du jeu, les mondes, mais aussi les mods, et shaders ( et aussi textures packs).
+Il est fait entièrement en python.
+Le Launcher est fait pour que tout le monde puisse jouer au jeu, et avoir les versions open source, utile pour les modifier.
+Pour le lancer, il faut faire :
+
+pip install flask werkzeug jinja2
+Pour installer les dépendances python.
+
+python launcher.py
+pour lancer le launcher.
+
+# mes objectifs pour le jeu ou long terme :
+
+Mon objectif est de faire en sorte que tout reste le plus léger possible, et même pour le jeu de base ( j'aimerais que le jeu fasse moins de 100Mo dans sa version finale, même avec de vrais modèles 3D, beaucoup de sons, et beaucoup de textures).
+
+Mais aussi, d'apprendre en faisant un jeu comme ça, et c'est vrai qu'avec ce projet, bah j'ai déjà beaucoup appris, notamment sur comment on parle dans ce domaine ( en partie ), mais aussi comment mieux organiser ce que je fait, et même comment je tape au clavier ( je tape tellement plus vite et avec beaucoup moins de fautes que dans mes débuts ), et j'ai aussi appris certaines limites matériels, mais je m'éloigne du sujet.
+
+# notes :
+
+Je précise juste que dans les versions de base du jeu, créer les dossiers de mods et en mettre un ne fonctionne pas, il faut absolument passer par le dossier du Launcher.
+Certaines versions peuvent ne plus être compatibles avec le launcher actuel, merci de regarder quelles sont les versions non supportés par la version actuelle du launcher.
